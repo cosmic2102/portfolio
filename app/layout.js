@@ -1,5 +1,6 @@
 import "./globals.css";
 import Navbar from "../components/Navbar";
+import MotionLayer from "../components/MotionLayer";
 
 export const metadata = {
   title: "Neelay Jain | Computational Engineering & Scientific Computing",
@@ -9,8 +10,9 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <head>
+        <script dangerouslySetInnerHTML={{__html: `(()=>{let t;try{t=localStorage.getItem("nj-theme")}catch{};document.documentElement.dataset.theme=t==="light"||t==="dark"?t:(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark");})()`}} />
         <link rel="icon" href="/favicon.ico" sizes="any" />
         {/* Google Analytics */}
         <script
@@ -31,8 +33,10 @@ export default function RootLayout({ children }) {
       </head>
 
       <body>
+        <a className="skip-link" href="#content">Skip to content</a>
         <Navbar />
-        {children}
+        <MotionLayer />
+        <div id="content">{children}</div>
       </body>
     </html>
   );

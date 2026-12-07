@@ -1,0 +1,4 @@
+'use client';
+import {useEffect,useRef} from 'react';
+import {mountField} from '../lib/field';
+export default function Field(){const canvas=useRef(null),host=useRef(null);useEffect(()=>{if(!canvas.current||!host.current)return;return mountField(canvas.current,host.current);},[]);return <div className="field" ref={host} aria-hidden="true"><div className="field-grid"/><svg className="field-fallback" viewBox="0 0 600 500" fill="none">{Array.from({length:24},(_,i)=><path key={i} d={`M 40 ${140+i*9} Q 190 ${25+i*12} 300 ${210+i*4} T 560 ${150+i*9}`} stroke="currentColor" strokeOpacity={.14+i*.015}/>)}</svg><canvas ref={canvas}/><span className="field-cross field-cross-a">+</span><span className="field-cross field-cross-b">+</span><div className="field-caption"><span>FIG. 00 / SCALAR FIELD</span><span>PROCEDURAL STUDY — NOT SIMULATION DATA</span></div><div className="field-axis">x / y / z</div></div>}
